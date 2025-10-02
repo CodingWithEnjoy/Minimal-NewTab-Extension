@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/libs/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <title>Nava</title>
+  </head>
+  <body>
+    <header>
+      <div class="right">
+        <div class="logo"><img src="assets/img/logo.png" alt="" /></div>
+
+        <div class="time-container">
+          <div class="time" id="time"></div>
+          <div class="time-popup" id="time-popup">
+            <p class="tehran">تهران: <span id="time-tehran"></span></p>
+            <p>پاریس: <span id="time-paris"></span></p>
+            <p>ونکوور: <span id="time-vancouver"></span></p>
+            <p>نیویورک: <span id="time-newyork"></span></p>
+            <p>لندن: <span id="time-london"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="left">
+        <div class="date-container">
+          <div class="date" id="date"></div>
+          <div class="date-popup" id="date-popup"></div>
+        </div>
+
+        <div class="weather-container">
+          <div class="weather" id="weather">
+            <img id="weather-icon" src="" alt="آب‌وهوا" width="30" />
+            <span id="weather-temp"></span>
+          </div>
+          <div class="weather-popup" id="weather-popup"></div>
+        </div>
+
+        <div class="settings">
+          <img src="assets/icons/settings.svg" alt="" />
+        </div>
+      </div>
+    </header>
+
+    <div class="search-container">
+      <div class="search-engines">
+        <div class="highlight"></div>
+        <button
+          class="engine active"
+          data-url="https://www.google.com/search?q="
+        >
+          <img src="assets/icons/google.png" alt="" />
+        </button>
+        <button class="engine" data-url="https://www.bing.com/search?q=">
+          <img src="assets/icons/bing.png" alt="" />
+        </button>
+        <button class="engine" data-url="https://duckduckgo.com/?q=">
+          <img src="assets/icons/duckduckgo.png" alt="" />
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="جستجو..." />
+        <button id="search-btn">
+          <img src="assets/icons/search.svg" alt="" />
+        </button>
+      </div>
+
+      <div class="search-popup" id="search-popup">
+        <p>🔍 جستجو کنید یا ترندها را ببینید</p>
+      </div>
+    </div>
+
+    <div class="trends-container">
+      <div class="trends-title">🔥 ترندها</div>
+      <div class="swiper trends-swiper">
+        <div class="swiper-wrapper" id="trends-wrapper"></div>
+      </div>
+    </div>
+
+    <div class="bookmarks-container">
+      <div class="bookmarks-grid" id="bookmarks-grid"></div>
+    </div>
+
+    <script src="assets/libs/swiper-bundle.min.js"></script>
+    <script src="assets/libs/jalaali.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
