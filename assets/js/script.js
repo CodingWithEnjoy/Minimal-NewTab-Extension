@@ -55,6 +55,7 @@ datebtn.addEventListener("click", (e) => {
 
   weatherPopup.classList.remove("show");
   popup.classList.remove("show");
+  halloweenPopup.classList.remove("show");
 
   if (isOpen) {
     datePopup.classList.remove("show");
@@ -196,6 +197,7 @@ weather.addEventListener("click", (e) => {
   const isOpen = weatherPopup.classList.contains("show");
   datePopup.classList.remove("show");
   popup.classList.remove("show");
+  halloweenPopup.classList.remove("show");
   if (isOpen) {
     weatherPopup.classList.remove("show");
   }
@@ -287,6 +289,7 @@ time.addEventListener("click", (e) => {
   const isOpen = popup.classList.contains("show");
   datePopup.classList.remove("show");
   weatherPopup.classList.remove("show");
+  halloweenPopup.classList.remove("show");
   if (isOpen) {
     popup.classList.remove("show");
   }
@@ -504,9 +507,10 @@ function renderBookmarks() {
       <span>${bm.name}</span>
       <div class="delete-x">×</div>
     `;
+
     tile.addEventListener("click", (e) => {
       if (!e.target.classList.contains("delete-x")) {
-        window.open(bm.link, "_blank");
+        window.location.href = bm.link;
       }
     });
 
@@ -687,3 +691,41 @@ async function loadRSSFeeds() {
 }
 
 loadRSSFeeds();
+
+const halloweenCountdown = document.getElementById("halloween-countdown");
+const halloweenPopup = document.getElementById("halloween-popup");
+const halloweenClose = document.getElementById("close-halloween");
+
+function updateHalloweenCountdown() {
+  const now = new Date();
+  const year = now.getFullYear();
+  let halloween = new Date(year, 9, 31, 0, 0, 0); // October 31
+  if (now > halloween) halloween = new Date(year + 1, 9, 31, 0, 0, 0);
+
+  const diff = halloween - now;
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+
+  halloweenCountdown.textContent = `🎃 ${d} روز و ${h} ساعت`;
+}
+
+setInterval(updateHalloweenCountdown, 1000);
+updateHalloweenCountdown();
+
+halloweenCountdown.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const isOpen = halloweenPopup.classList.contains("show");
+
+  popup.classList.remove("show");
+  datePopup.classList.remove("show");
+  weatherPopup.classList.remove("show");
+
+  halloweenPopup.classList.toggle("show", !isOpen);
+});
+
+document.addEventListener("click", (e) => {
+  if (!halloweenPopup.contains(e.target) && e.target !== halloweenCountdown) {
+    halloweenPopup.classList.remove("show");
+  }
+});
