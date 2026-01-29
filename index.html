@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="assets/libs/swiper-bundle.min.css" />
+    <link rel="shortcut icon" href="/assets/img/logo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="assets/libs/swiper/swiper-bundle.min.css" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <title>Nava</title>
   </head>
+
   <body>
     <header>
       <div class="right">
@@ -15,22 +17,18 @@
         <div class="time-container">
           <div class="time" id="time"></div>
           <div class="time-popup" id="time-popup">
-            <p class="tehran">طهران: <span id="time-tehran"></span></p>
+            <p class="tehran">طهرون: <span id="time-tehran"></span></p>
             <p>پغی: <span id="time-paris"></span></p>
             <p>ونکوور: <span id="time-vancouver"></span></p>
             <p>نیویورک: <span id="time-newyork"></span></p>
-            <p>لندن: <span id="time-london"></span></p>
+            <p>لاندن: <span id="time-london"></span></p>
           </div>
         </div>
 
-        <div class="halloween-container">
-          <div class="halloween-countdown" id="halloween-countdown">
-            🎃 --d --h --m --s
-          </div>
-          <div class="halloween-popup" id="halloween-popup">
-            <h3>Happy</h3>
-            <h2>Halloween</h2>
-            <img src="assets/img/halloween.png" alt="" />
+        <div class="events-container">
+          <div class="events-btn" id="events-btn">🎉 رویدادها</div>
+          <div class="events-popup" id="events-popup">
+            <ul id="events-list"></ul>
           </div>
         </div>
       </div>
@@ -43,7 +41,7 @@
 
         <div class="weather-container">
           <div class="weather" id="weather">
-            <img id="weather-icon" src="" alt="آب‌وهوا" width="30" />
+            <span id="weather-icon"></span>
             <span id="weather-temp"></span>
           </div>
           <div class="weather-popup" id="weather-popup"></div>
@@ -70,6 +68,9 @@
         <button class="engine" data-url="https://duckduckgo.com/?q=">
           <img src="assets/icons/duckduckgo.png" alt="" />
         </button>
+        <button class="engine" data-url="https://zarebin.ir/search?q=">
+          <img src="assets/icons/zarebin.png" alt="" style="padding: 4px" />
+        </button>
       </div>
 
       <div class="search-bar">
@@ -85,7 +86,8 @@
     </div>
 
     <div class="trends-container">
-      <div class="trends-title">🔥 ترندها</div>
+      <!-- <div class="trends-title">⛓️‍💥 نت ملی</div> -->
+      <div class="trends-title">🔥 ترند ها</div>
       <div class="swiper trends-swiper">
         <div class="swiper-wrapper" id="trends-wrapper"></div>
       </div>
@@ -95,8 +97,18 @@
       <div class="bookmarks-grid" id="bookmarks-grid"></div>
     </div>
 
-    <script src="assets/libs/swiper-bundle.min.js"></script>
-    <script src="assets/libs/jalaali.js"></script>
+    <script src="assets/libs/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/libs/scrollreveal/scrollreveal.js"></script>
+    <script src="assets/libs/jalaali/jalaali.js"></script>
+    <script src="assets/js/bookmarks.js"></script>
+    <script src="assets/js/calender.js"></script>
+    <script src="assets/js/events.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/sr.js"></script>
+    <script src="assets/js/trends.js"></script>
+    <script src="assets/js/weather.js"></script>
+    <script src="assets/js/world-time.js"></script>
     <script src="assets/js/script.js"></script>
   </body>
 </html>

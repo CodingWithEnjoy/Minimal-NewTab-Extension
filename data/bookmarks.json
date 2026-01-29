@@ -1,0 +1,57 @@
+[
+  {
+    "name": "بدون ایراد",
+    "logo": "https://www.wikipedia.org/static/favicon/wikipedia.ico",
+    "link": "https://www.wikipedia.org"
+  },
+  {
+    "name": "لینک الدین",
+    "logo": "https://static.licdn.com/scds/common/u/images/logos/favicons/v1/favicon.ico",
+    "link": "https://www.linkedin.com"
+  },
+  {
+    "name": "گیت هاب",
+    "logo": "https://img.icons8.com/ios11/512/FFFFFF/github.png",
+    "link": "https://github.com"
+  },
+  {
+    "name": "سگ دونی",
+    "logo": "https://abs.twimg.com/favicons/twitter.2.ico",
+    "link": "https://x.com"
+  },
+  {
+    "name": "نه به شکار",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/2048px-Telegram_logo.svg.png",
+    "link": "https://web.telegram.org/k/"
+  },
+  {
+    "name": "بهترین اپ",
+    "logo": "https://web.whatsapp.com/favicon.ico",
+    "link": "https://web.whatsapp.com/"
+  },
+  {
+    "name": "جاسوسی ؟ نه",
+    "logo": "https://bale.ai/favicon.ico",
+    "link": "https://web.bale.ai/chat"
+  },
+  {
+    "name": "اعتیاد",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/1280px-YouTube_full-color_icon_%282017%29.svg.png",
+    "link": "https://www.youtube.com"
+  },
+  {
+    "name": "جواب هر سوال",
+    "logo": "https://www.redditstatic.com/desktop2x/img/favicon/favicon-32x32.png",
+    "link": "https://www.reddit.com"
+  },
+  {
+    "name": "استک اورفلو",
+    "logo": "https://cdn.sstatic.net/Sites/stackoverflow/Img/favicon.ico",
+    "link": "https://stackoverflow.com"
+  },
+  {
+    "name": "اینستاگرام",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/1024px-Instagram_logo_2022.svg.png",
+    "link": "https://www.instagram.com"
+  }
+]

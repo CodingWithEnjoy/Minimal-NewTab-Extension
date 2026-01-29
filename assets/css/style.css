@@ -3,11 +3,6 @@
   src: url("../font/estedad.woff2");
 }
 
-@font-face {
-  font-family: "shlop";
-  src: url("../font/shlop.otf");
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -19,13 +14,12 @@
 
 body {
   width: 100%;
-  height: 100vh;
+  height: 100vh !important;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("../bg/bg5.jpg");
+  background: black;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -61,6 +55,8 @@ header {
   justify-content: space-between;
   padding: 20px;
   margin-top: 20px;
+  position: relative;
+  z-index: 1000;
 }
 
 .right,
@@ -274,6 +270,42 @@ header {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.today-events {
+  width: 100%;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 12px;
+  text-align: right;
+  direction: rtl;
+  color: #fff;
+  font-size: 15px;
+}
+
+.today-events h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.today-events ul {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.today-events li {
+  padding: 5px 8px;
+  border-radius: 8px;
+  transition: 0.3s;
+  line-height: 1.6;
+}
+
+.today-events li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .weather {
   font-size: 22px;
   font-weight: 700;
@@ -284,13 +316,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   border-radius: 18px;
   cursor: pointer;
 }
 
-.weather img {
-  height: 40px;
-  width: 40px;
+#weather-icon {
+  font-size: 20px;
 }
 
 .weather-container {
@@ -472,6 +504,80 @@ header {
   filter: invert(1);
 }
 
+.settings-modal {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  border-radius: 22px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.settings-container {
+  display: flex;
+  width: 100%;
+  height: 70vh;
+}
+
+.settings-sidebar {
+  width: 150px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.settings-sidebar button {
+  all: unset;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: right;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.settings-sidebar button.active,
+.settings-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.settings-pages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.settings-pages h2 {
+  margin-bottom: 10px;
+}
+
+.settings-pages::-webkit-scrollbar {
+  display: none;
+}
+
+#load-more {
+  margin-top: 15px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#load-more:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -494,20 +600,37 @@ header {
   pointer-events: auto;
 }
 
-.modal-content {
+.modal-content.backgrounds {
   background: rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(15px);
-  border-radius: 18px;
+  border-radius: 22px;
   padding: 2rem;
   width: 100%;
-  max-width: 400px;
+  max-width: 700px;
+  max-height: 500px;
+  overflow-y: auto;
   transform: translateY(100%);
   opacity: 0;
   transition: transform 0.5s cubic-bezier(0.25, 1.25, 0.5, 1), opacity 0.3s ease;
   box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.2);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+}
+
+.modal-content.backgrounds::-webkit-scrollbar {
+  background: transparent;
+  width: 5px;
+}
+
+.modal-content.backgrounds::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+}
+
+.modal-content.backgrounds::-webkit-scrollbar-button {
+  height: 10px;
 }
 
 .modal-overlay.show .modal-content {
@@ -516,31 +639,43 @@ header {
 }
 
 #close-modal {
-  margin-top: 1rem;
-  padding: 0.5rem 1rem;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1.55;
   border: none;
-  background: #007bff;
+  background: rgba(255, 255, 255, 0.2);
   color: white;
-  border-radius: 6px;
+  border-radius: 12px;
   cursor: pointer;
+  transition: 0.3s;
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
 #close-modal:hover {
-  background: #0056b3;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .background-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-  gap: 10px;
-  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 20px;
+  width: 90%;
+  margin-top: 30px;
 }
 
 .background-grid img {
-  width: 100%;
-  height: 60px;
+  height: 90px;
+  width: 120px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 15px;
   cursor: pointer;
   opacity: 0.8;
   transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
@@ -549,11 +684,10 @@ header {
 .background-grid img:hover {
   opacity: 1;
   transform: scale(1.05);
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
 }
 
 .background-grid img.active {
-  border: 2px solid #4cafef;
+  border: 4px solid #4cafef;
   opacity: 1;
 }
 
@@ -617,12 +751,12 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 20%;
+  gap: 5px;
+  width: 21%;
   height: 45px;
   border-radius: 40px;
   background: rgba(255, 255, 255, 0.3);
-  padding: 6px;
+  padding: 5px;
 }
 
 .search-engines button {
@@ -852,38 +986,38 @@ header {
   opacity: 1;
 }
 
-.halloween-container {
+.events-container {
   position: relative;
 }
 
-.halloween-countdown {
+.events-btn {
   font-size: 20px;
   font-weight: 700;
   height: 50px;
   padding: 5px 20px;
-  background: rgba(255, 165, 0, 0.2);
-  backdrop-filter: blur(15px);
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px;
   cursor: pointer;
-  transition: 0.3s;
+  color: #fff;
+  transition: 0.4s ease;
+  backdrop-filter: blur(15px);
+  border: none;
 }
 
-.halloween-countdown:hover {
-  background: rgba(255, 165, 0, 0.4);
+.events-btn:hover {
+  filter: brightness(1.15);
 }
 
-.halloween-popup {
+.events-popup {
   position: absolute;
   top: 55px;
-  right: 0;
-  background: rgba(255, 140, 0, 0.3);
+  left: 0;
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(15px);
   border-radius: 18px;
-  padding: 1rem;
-  width: 250px;
+  padding: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   opacity: 0;
   transform: scaleY(0);
@@ -891,42 +1025,117 @@ header {
   transition: transform 0.3s ease, opacity 0.3s ease;
   z-index: 100;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  flex-direction: column;
+  width: 230px;
 }
 
-.halloween-popup.show {
+.events-popup.show {
   opacity: 1;
   transform: scaleY(1);
 }
 
-.halloween-popup button {
-  padding: 0.5rem 1rem;
-  border: none;
-  background: #007bff;
-  color: #fff;
-  border-radius: 6px;
+.events-popup ul {
+  all: unset;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.events-popup li {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  transition: 0.3s;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
 
-.halloween-popup button:hover {
-  background: #0056b3;
+.events-popup li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
-.halloween-popup h2 {
-  font-family: "shlop" !important;
-  font-size: 40px;
-  letter-spacing: 5px;
-  color: #ff7300;
+.event-halloween::before {
+  background: linear-gradient(135deg, #ff88002b, #662d912b);
 }
 
-.halloween-popup h3 {
-  font-family: "shlop" !important;
-  font-size: 30px;
-  letter-spacing: 5px;
+.event-halloween:hover::before {
+  opacity: 1;
 }
 
-.halloween-popup img {
-  width: 200px;
+.event-christmas::before {
+  background: linear-gradient(135deg, #0080002b, #d000002b);
+}
+
+.event-christmas:hover::before {
+  opacity: 1;
+}
+
+.event-yalda::before {
+  background: linear-gradient(135deg, #b3003b2b, #5c00332b);
+}
+
+.event-yalda:hover::before {
+  opacity: 1;
+}
+
+.event-nowruz::before {
+  background: linear-gradient(135deg, #4fd1c52b, #7dd3fc2b);
+}
+
+.event-nowruz:hover::before {
+  opacity: 1;
+}
+
+.event-chaharshanbe::before {
+  background: linear-gradient(135deg, #ff45002b, #ff8c002b);
+}
+
+.event-chaharshanbe:hover::before {
+  opacity: 1;
+}
+
+.btn-halloween {
+  background: linear-gradient(135deg, #ff8800, #662d91);
+}
+
+.btn-christmas {
+  background: linear-gradient(135deg, #008000, #d00000);
+}
+
+.btn-yalda {
+  background: linear-gradient(135deg, #b3003b, #5c0033);
+}
+
+.btn-nowruz {
+  background: linear-gradient(135deg, #4fd1c5, #7dd3fc);
+}
+
+.btn-chaharshanbe {
+  background: linear-gradient(135deg, #ff4500, #ff8c00);
+}
+
+.date-popup,
+.time-popup,
+.search-popup,
+.weather-popup,
+.events-popup {
+  position: absolute;
+  z-index: 2000;
 }

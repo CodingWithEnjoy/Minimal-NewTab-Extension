@@ -1,6 +1,6 @@
 {
   "name": "Nava",
-  "description": "Modern New Tab Extension",
+  "description": "Minimal New Tab Extension",
   "version": "1.0",
   "manifest_version": 3,
   "chrome_url_overrides": {
